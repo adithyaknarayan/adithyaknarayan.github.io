@@ -7,13 +7,14 @@ first_name: Adithya
 middle_name: 
 last_name: Narayan
 email: anaraya2@cs.cmu.edu
+cv_pdf: Narayan_Adithya.pdf # resume linked from the nav and the CV button (lives in assets/pdf/)
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  MSc in Computer Vision at Carnegie Mellon University. Research interests: Computer Vision, AI, and Computer Graphics.
+  Research Engineer at HeyGen. M.S. in Computer Vision from Carnegie Mellon University. Works on voice models; co-author of HeyGen Voice 1. Interests: speech and audio generation, 3D vision, and multimodal generation.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
   Photos from <a href="https://unsplash.com" target="_blank">Unsplash</a>.
-keywords: jekyll, jekyll-theme, academic-website, portfolio-website # add your own keywords or leave empty
+keywords: computer vision, 3D vision, generative models, machine learning, robotics
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
@@ -47,7 +48,7 @@ rss_icon: true
 # -----------------------------------------------------------------------------
 
 navbar_fixed: true
-footer_fixed: true
+footer_fixed: false
 
 # Dimensions
 max_width: 800px
@@ -69,7 +70,7 @@ og_image: https://adithyaknarayan.github.io/assets/img/prof_pic.jpg # Site-wide 
 
 github_username: adithyaknarayan # your GitHub user name
 gitlab_username: # your GitLab user name
-x_username: # your X handle
+x_username: akdingus # your X handle
 mastodon_username: # your mastodon instance+username in the format instance.tld/@username
 linkedin_username: adithya-n-b637b8146 # your LinkedIn user name
 telegram_username: # your Telegram user name
@@ -123,7 +124,7 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # Blog
 # -----------------------------------------------------------------------------
 
-blog_name: Blog # blog_name will be displayed in your blog page
+blog_name: Writing # blog_name will be displayed in your blog page
 blog_description: Some cool stuff I've worked on/written about.
 permalink: /blog/:year/:title/
 
@@ -282,8 +283,8 @@ jekyll-archives:
     tag: "/blog/tag/:name/"
     category: "/blog/category/:name/"
 
-display_tags: ["formatting", "images", "links", "math", "code"] # these tags will be displayed on the front page of your blog
-display_categories: ["blockquotes"] # these categories will be displayed on the front page of your blog
+display_tags: ["computer-vision", "geometry", "tracking"] # these tags will be displayed on the front page of your blog
+display_categories: ["research"] # these categories will be displayed on the front page of your blog
 
 # -----------------------------------------------------------------------------
 # Jekyll Scholar
@@ -322,7 +323,7 @@ enable_publication_badges:
 
 # Filter out certain bibtex entry keywords used internally from the bib output
 filtered_bibtex_keywords:
-  [abbr, abstract, altmetric, arxiv, bibtex_show, blog, code, html, pdf, poster, preview, selected, slides, supp, video, website]
+  [abbr, abstract, altmetric, arxiv, bibtex_show, blog, code, home, home_preview, home_preview_hover, html, pdf, poster, preview, selected, short, slides, supp, video, website]
 
 # Maximum number of authors to be shown for each publication (more authors are visible on click)
 max_author_limit: 3 # leave blank to always show all authors

@@ -4,6 +4,12 @@ title: "Robust Point Tracking with Epipolar Constraints"
 description: Geometry-driven point tracking that reduces long-horizon drift by enforcing epipolar consistency via post-processing refinement and weakly-supervised finetuning.
 img: assets/img/projects/RobustPointTrackingEpipolar/splash_p1.png
 importance: 2
+# home page card
+home: true
+home_order: 2
+home_title: "Robust point tracking with epipolar constraints"
+home_blurb: "Geometry-driven refinement that cuts long-horizon drift."
+poster: /assets/img/projects/RobustPointTrackingEpipolar/poster.jpg
 category: projects
 selected: true
 github: https://github.com/adithyaknarayan/EpiTrack
@@ -16,6 +22,7 @@ authors:
 ---
 
 ## Overview
+
 We present a geometry-driven, robust point-tracking framework that improves tracking accuracy in videos by enforcing **epipolar constraints**.
 While modern trackers (e.g., CoTracker) are strong, they can accumulate **geometric drift** over long sequences, producing correspondences that violate multi-view geometry.
 
@@ -27,10 +34,12 @@ We address this in two complementary ways:
 If you want the full report, see: **[PDF]({{ page.pdf | relative_url }})**. Code: **[GitHub]({{ page.github }})**.
 
 ## Contributions
+
 - **Iterative epipolar refinement** that post-processes tracks from any point tracker using RANSAC-based fundamental matrix estimation + correspondence correction.
 - **Teacher–student weak supervision** with a soft epipolar constraint that encourages geometric consistency while learning to separate static/dynamic motion.
 
 ## Motivation: geometric drift grows over time
+
 For rigid/static scene points, correspondences between two frames must satisfy the epipolar constraint:
 \[
 x_t^\top F x_0 = 0
@@ -61,13 +70,14 @@ where \(F\) is the fundamental matrix. In practice, long-horizon trackers can dr
 </div>
 
 ## Method 1 — Post-processing: iterative epipolar refinement (model-agnostic)
+
 Given tracks from any point tracker:
 
 - Estimate a fundamental matrix \(F_{0t}\) between frame 0 and each later frame \(t\) using **RANSAC** on mutually-visible correspondences.
 - Compute epipolar error (point-to-epipolar-line distance):
-\[
-d_{\text{epi}}(x_0, x_t)=\frac{|x_t^\top F x_0|}{\sqrt{(Fx_0)_1^2 + (Fx_0)_2^2}}.
-\]
+  \[
+  d_{\text{epi}}(x_0, x_t)=\frac{|x_t^\top F x_0|}{\sqrt{(Fx_0)_1^2 + (Fx_0)_2^2}}.
+  \]
 - Identify outliers and **correct correspondences**:
   - **Primary**: SIFT-based local search in a 20px window around the epipolar line to recover a plausible match.
   - **Fallback**: project the outlier point onto the epipolar line.
@@ -95,6 +105,7 @@ d_{\text{epi}}(x_0, x_t)=\frac{|x_t^\top F x_0|}{\sqrt{(Fx_0)_1^2 + (Fx_0)_2^2}}
 </div>
 
 ## Method 2 — Finetuning: soft epipolar loss with teacher–student supervision
+
 We also finetune CoTracker with a weakly-supervised epipolar objective on (approximately) static regions, inspired by ROMO-style motion masks.
 
 High-level idea:
@@ -104,20 +115,22 @@ High-level idea:
 - At inference time, we drop masks and hope the student internalizes the geometry prior.
 
 ## Evaluation setup & metrics
+
 We evaluate on long sequences (80+ frames) with both rigid and non-rigid motion. In addition to standard TAP‑Vid DAVIS metrics, we report:
 
 - **Mean / Median epipolar error (px)**: lower means more multi-view consistent tracks.
 
 ## Results
+
 Across our experiments, enforcing geometry often improves epipolar consistency (sometimes at a small cost to standard tracking metrics).
 
-| Method | δ_visavg (%) | OA (%) | AJ (%) | Mean Error (px) | Median Error (px) |
-| --- | ---:| ---:| ---:| ---:| ---:|
-| PIPs | 64.0 | 77.0 | 63.5 | 4.87 | 3.42 |
-| TAPIR | 62.9 | 88.0 | 73.3 | 3.95 | 2.76 |
-| CoTracker3 (baseline) | 77.3 | 91.8 | 64.5 | 3.24 | 2.18 |
-| CoTracker3 + Finetune (ours) | 75.1 | 90.5 | 62.7 | 2.41 | 1.58 |
-| Ours + Post-processing | 75.8 | 90.3 | 63.1 | **1.31** | **0.89** |
+| Method                       | δ_visavg (%) | OA (%) | AJ (%) | Mean Error (px) | Median Error (px) |
+| ---------------------------- | -----------: | -----: | -----: | --------------: | ----------------: |
+| PIPs                         |         64.0 |   77.0 |   63.5 |            4.87 |              3.42 |
+| TAPIR                        |         62.9 |   88.0 |   73.3 |            3.95 |              2.76 |
+| CoTracker3 (baseline)        |         77.3 |   91.8 |   64.5 |            3.24 |              2.18 |
+| CoTracker3 + Finetune (ours) |         75.1 |   90.5 |   62.7 |            2.41 |              1.58 |
+| Ours + Post-processing       |         75.8 |   90.3 |   63.1 |        **1.31** |          **0.89** |
 
 <div class="row">
   <div class="col-sm mt-3 mt-md-0">
@@ -138,6 +151,7 @@ Across our experiments, enforcing geometry often improves epipolar consistency (
 </div>
 
 ## Qualitative results & failure cases
+
 We generally observe geometrically consistent corrections in static regions, but those corrections can sometimes leak into dynamic regions and distort motion.
 
 <div class="row">
@@ -165,6 +179,6 @@ We generally observe geometrically consistent corrections in static regions, but
 </div>
 
 ## Links
+
 - **Code**: `https://github.com/adithyaknarayan/EpiTrack`
 - **Report (PDF)**: `{{ page.pdf | relative_url }}`
-

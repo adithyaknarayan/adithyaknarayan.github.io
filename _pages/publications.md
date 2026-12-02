@@ -3,7 +3,7 @@ layout: page
 permalink: /publications/
 title: publications
 description: Selected publications and a complete list in reverse chronological order.
-nav: true
+nav: false
 nav_order: 2
 ---
 

@@ -1,18 +1,41 @@
 ---
 ---
-@inproceedings{narayan2026breaking,
-  title={3D Adversarial Scene exploration},
-  author={},
-  booktitle={IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) 2026},
+@article{andreev2026heygenvoice,
+  home={true},
+  short={arXiv 2026},
+  website={https://heygen.com/heygen-voice},
+  title={HeyGen Voice: Scene-Aware Voice Cloning for Talking Videos},
+  author={Andreev, Pavel and Gusev, Andrei and Narayan, Adithya and Ren, Yi and Somov, Ivan and Li, Zijian and Demyanov, Sergey and Goriachko, Viktor and Tan, Alan and Nolte, Nik and Prokopchuk, Sam and Pan, Andy and Chou, David and Leonov, Kirill and Wang, Penghan and Yuan, Jiewei and Hong, Zhibin and Yan, Rong},
+  journal={arXiv preprint arXiv:2610.30470},
   year={2026},
-  note={Under Review},
-  pdf={placeholder}, 
+  note={Technical report for HeyGen Voice 1.},
+  arxiv={2610.30470},
+  pdf={https://arxiv.org/pdf/2610.30470},
+  html={https://www.heygen.com/research/heygen-voice-scene-aware-voice-cloning},
+  preview={heygen-voice.png},
+  selected={true},
+  abstract={Most voice-cloning systems are built for audio alone: they copy the reference recording's delivery and acoustics, so a voice cloned on a phone sounds like a phone recording whether the speaker is pictured in a studio, on a street, or in a cathedral. Speech for a talking video should sound like the pictured person speaking in the pictured place. We present HeyGen Voice, a scene-aware voice-cloning model that separates who is speaking from how and where: it keeps the speaker's voice from an everyday recording while the target image sets the delivery and acoustics. Prior image-conditioned TTS does half of this job: it either adds scene acoustics without keeping a specific speaker or infers a voice from a face. HeyGen Voice is a multimodal autoregressive transformer conditioned on the image, speaker and scene captions, and the voice recording, trained in five stages that move from multilingual TTS pretraining through simulated and real cross-scene adaptation to reinforcement and preference optimization. Two clone policies trade scene adaptation against fidelity to the original recording, and an audio anchor holds long scripts in one voice and one acoustic environment. Listeners prefer HeyGen Voice over leading commercial systems across a third-party arena, production votes, and talking-video studies: it ranks first (Elo 1201) on the public Artificial Analysis controlled-voice TTS leaderboard (October 2026); in a blind test, users cloning their own voice chose it over ElevenLabs v4 and Cartesia Sonic 3.6 in 62\% and 54\% of votes; and volunteers rated talking videos of their own digital twin about 10 to 30 points higher (out of 100) when voiced by HeyGen Voice than by leading commercial alternatives.}
+}
+
+@inproceedings{narayan2026breaking,
+  home={true},
+  short={Under review},
+  home_preview={thumb-breaking-depth-rgb.png},
+  home_preview_hover={thumb-breaking-depth-pred.png},
+  title={Breaking Depth Estimation Models with Semantic Adversarial Attacks},
+  author={Narayan, Adithya and Ojha, U. and Theiss, J. and Prakash, A. and {De la Torre}, Fernando},
+  booktitle={Neural Information Processing Systems (NeurIPS)},
+  year={2026},
+  note={Under review. Equal contribution: Narayan and Ojha.},
+  preview={thumb-breaking-depth.png},
   selected={true},
   abstract={We introduce a systematic toolbox for diagnosing monocular depth estimation models by discovering failure cases arising from camera viewpoint changes. Our method employs a differentiable rendering pipeline to adversarially optimize camera extrinsics, sampling semantically meaningful but challenging viewpoints. We construct a dataset of complex 3D indoor scenes and evaluate four state-of-the-art depth estimation models, showing that our framework exposes consistent weaknesses and establishes a new benchmark for robustness analysis.}
 }
 
 
 @inproceedings{lad2022towards,
+  home={true},
+  short={SPIE Medical Imaging 2022},
   title={Towards a device-independent deep learning approach for the automated segmentation of sonographic fetal brain structures: a multi-center and multi-device validation},
   author={Lad, Abhi and Narayan, Adithya and Shankar, Hari and Jain, Shefali and Vyas, Pooja Punjani and Singh, Divya and Hegde, Nivedita and Atada, Jagruthi and Thang, Jens and Nee, Saw Shier and others},
   booktitle={Medical Imaging 2022: Computer-Aided Diagnosis},
@@ -21,12 +44,14 @@
   year={2022},
   organization={SPIE},
   pdf={https://arxiv.org/abs/2202.13553},
-  preview = {Towards-a-device-independent-deep-learning.png},
+  preview = {thumb-towards.png},
   selected=True,
   abstract={In this study, we propose a DL based segmentation framework for the automated segmentation of 10 key fetal brain structures from 2 axial planes from fetal brain USG images (2D). We developed a custom U-Net variant that uses inceptionv4 block as a feature extractor and leverages custom domain-specific data augmentation. Quantitatively, the mean (10 structures; test sets 1/2/3/4) Dice-coefficients were: 0.827, 0.802, 0.731, 0.783. Irrespective of the USG device/center, the DL segmentations were qualitatively comparable to their manual segmentations. The proposed DL system offered a promising and generalizable performance (multi-centers, multi-device) and also presents evidence in support of device-induced variation in image quality (a challenge to generalizibility) by using UMAP analysis. }
 }
 
 @inproceedings{shankar2022leveraging,
+  home={true},
+  short={ISBI 2022},
   title={Leveraging clinically relevant biometric constraints to supervise a deep learning model for the accurate caliper placement to obtain sonographic measurements of the fetal brain},
   author={Shankar, Hari and Narayan, Adithya and Jain, Shefali and Singh, Divya and Vyas, Pooja and Hegde, Nivedita and Kar, Purbayan and Lad, Abhi and Thang, Jens and Atada, Jagruthi and others},
   booktitle={2022 IEEE 19th International Symposium on Biomedical Imaging (ISBI)},
@@ -34,7 +59,7 @@
   year={2022},
   organization={IEEE},
   pdf={https://arxiv.org/abs/2203.14482},
-  preview = {Leveraging-clinically-relevant.png},
+  preview = {thumb-leveraging.png},
   selected=True,
   abstract={We leveraged clinically relevant biometric constraints (relationship between caliper points) and domain-relevant data augmentation to improve the accuracy of a U-Net DL model (trained/tested on: 596 images, 473 subjects/143 images, 143 subjects). We performed multiple experiments demonstrating the effect of the DL backbone, data augmentation, generalizability and benchmarked against a recent state-of-the-art approach through extensive clinical validation (DL vs. 7 experienced clinicians). For all cases, the mean errors in the placement of the individual caliper points and the computed biometry were comparable to error rates among clinicians. The clinical translation of the proposed framework can assist novice users from low-resource settings in the reliable and standardized assessment of fetal brain sonograms. }
 }
@@ -45,7 +70,7 @@
   journal={Ultrasound in Obstetrics \& Gynecology},
   volume={58},
   year={2021},
-  preview={firstauthorISUOG.png},
+  preview={thumb-isuog.png},
   pdf={https://obgyn.onlinelibrary.wiley.com/doi/full/10.1002/uog.23853},
   abstract={We retrospectively obtained 4,190 two-dimensional (2D) ultrasonography (USG) images (1349 pregnancies; TV + TC images) from 3 centres (2 tertiary referral centre [TRC 1,2] + 1 routine imaging centre [RIC]) using 6 ultrasound (USG) devices (GE Voluson: P8,P6,E8,E10,S10; Samsung: HERA W10). A custom U-Net was trained (2744 images from TRC 1 [E8, S10]) on 2D fetal brain images (TV + TC images) and their corresponding manual segmentations to segment 10 key fetal structures (TV + TC planes). We assessed the robustness (operator & centre variability) and generalisability (across devices) of the proposed approach across 4 independent (unseen) test sets. Test set 1 (TRC 1, trained devices): 718 images (E8, S10); test 2 (TRC 1, unseen devices): 192 images (HERA W10, P6, E10); test set 3 (TRC 2, trained device): 378 images (E8), and test set 4 (RIC, unseen device): 158 images (P8). The segmentation performance was qualitatively and quantitatively (Dice coefficient [DC]) assessed.},
   selected=True
