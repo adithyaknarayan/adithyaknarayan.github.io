@@ -3,7 +3,7 @@ layout: page
 title: projects
 permalink: /projects/
 description: A collection of some of my cool projects.
-nav: true
+nav: false
 nav_order: 3
 display_categories: [projects, fun]
 horizontal: false

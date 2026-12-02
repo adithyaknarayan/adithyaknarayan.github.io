@@ -1,0 +1,63 @@
+---
+---
+{%- comment -%}
+  Compact publication row for the home page (used via `{% bibliography ... -T home_bib %}`).
+  Optional bib fields: short (venue label), home_preview / home_preview_hover (image swap on hover).
+{%- endcomment -%}
+{%- assign thumb = entry.home_preview | default: entry.preview -%}
+{%- if entry.arxiv -%}
+  {%- assign paper_url = 'https://arxiv.org/abs/' | append: entry.arxiv -%}
+{%- else -%}
+  {%- assign paper_url = entry.pdf -%}
+{%- endif -%}
+<div class="paper">
+  <div class="thumb{% if entry.home_preview_hover %} swap{% endif %}">
+    {%- if thumb -%}
+      <img class="a" src="{{ thumb | prepend: '/assets/img/publication_preview/' | relative_url }}" alt="" loading="lazy">
+    {%- endif -%}
+    {%- if entry.home_preview_hover -%}
+      <img class="b" src="{{ entry.home_preview_hover | prepend: '/assets/img/publication_preview/' | relative_url }}" alt="" loading="lazy">
+      <span class="hint">HOVER</span>
+    {%- endif -%}
+  </div>
+  <div>
+    <h4>
+      {%- if paper_url -%}
+        <a href="{{ paper_url }}" target="_blank" rel="noopener">{{ entry.title }}</a>
+      {%- else -%}
+        {{ entry.title }}
+      {%- endif -%}
+    </h4>
+    <p class="authors">
+      {%- assign n = entry.author_array | size -%}
+      {%- for author in entry.author_array limit: 4 -%}
+        {%- assign last = author.last | remove: '*' | remove: '{' | remove: '}' -%}
+        {%- assign initial = author.first | slice: 0 -%}
+        {%- assign is_self = false -%}
+        {%- if site.scholar.last_name contains last and site.scholar.first_name contains author.first -%}{%- assign is_self = true -%}{%- endif -%}
+        {%- unless forloop.first -%}, {% endunless -%}
+        {%- if is_self -%}
+          <b>{{ initial }}. {{ last }}</b>
+        {%- else -%}
+          {{ initial }}. {{ last }}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if n > 4 -%}, + {{ n | minus: 4 }} more{%- endif -%}
+    </p>
+    <div class="meta">
+      <span class="venue">
+        {{- entry.short | default: entry.journal | default: entry.booktitle -}}
+        {%- unless entry.short %} {{ entry.year }}{% endunless -%}
+      </span>
+      {%- if paper_url -%}
+        <a href="{{ paper_url }}" target="_blank" rel="noopener">paper</a>
+      {%- endif -%}
+      {%- if entry.html -%}
+        <a href="{{ entry.html }}" target="_blank" rel="noopener">page</a>
+      {%- endif -%}
+      {%- if entry.website -%}
+        <a href="{{ entry.website }}" target="_blank" rel="noopener">samples</a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>

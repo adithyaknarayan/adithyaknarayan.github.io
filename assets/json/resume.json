@@ -1,7 +1,7 @@
 {
   "basics": {
     "name": "Adithya Narayan",
-    "label": "Graduate Research Assistant",
+    "label": "Research Engineer",
     "email": "anaraya2@cs.cmu.edu",
     "phone": "412-737-4602",
     "url": "https://adithyaknarayan.github.io/",
@@ -24,7 +24,20 @@
       "summary": "Advisor: Prof. Fernando De la Torre · Pittsburgh, PA",
       "highlights": [
         "Exploring how 2D VLMs gain 3D scene understanding through multi-view reasoning and view selection, integrating Gaussian Splatting + depth representations, and analyzing the emergence of this 3D understanding via mechanistic interpretability.",
-        "Developed an adversarial scene exploration framework combining SE(3) manifold optimization and ordinal-loss functions to expose failure modes in depth estimation and geometry reconstruction (CVPR 2026, under review)."
+        "Developed an adversarial scene exploration framework combining SE(3) manifold optimization and ordinal-loss functions to expose failure modes in depth estimation and geometry reconstruction (NeurIPS 2026, under review)."
+      ]
+    },
+    {
+      "name": "HeyGen",
+      "position": "Research Engineer",
+      "startDate": "2026-01",
+      "url": "https://www.heygen.com/",
+      "summary": "Los Angeles, California",
+      "highlights": [
+        "Work on voice models; co-author of HeyGen Voice 1 (HeyGen Voice: Scene-Aware Voice Cloning for Talking Videos, 2026), HeyGen's scene-aware voice cloning, speech-to-speech and TTS model.",
+        "Scaled AudioDiT pretraining to 90M+ multimodal samples, redesigning the data pipeline (TarShard + precomputed latents + in-shard indexing) to eliminate I/O bottlenecks and sustain ~250 samples/sec across multi-node training (5× throughput, >$30K compute savings per run).",
+        "Led pretraining of multimodal AudioDiT with VLM conditioning (image + caption + speaker style), identifying and addressing conditioning collapse by improving speaker-style diversity and injecting structured prosodic signals (pitch, accent, pauses), enabling stronger alignment between visual context and generated audio.",
+        "Engineered high-throughput cross-source data sampling for speaker generalization, introducing shard-level prefetching and async reference resolution to remove NFS stalls and ensure stable multi-GPU scaling, while improving robustness to unseen speaker/style combinations during pretraining."
       ]
     },
     {
@@ -100,11 +113,18 @@
   ],
   "publications": [
     {
+      "name": "HeyGen Voice: Scene-Aware Voice Cloning for Talking Videos",
+      "publisher": "arXiv preprint arXiv:2610.30470",
+      "releaseDate": "2026-10-21",
+      "url": "https://arxiv.org/abs/2610.30470",
+      "summary": "Technical report for HeyGen Voice 1. Co-author (3rd of 18)."
+    },
+    {
       "name": "Breaking Depth Estimation Models with Semantic Adversarial Attacks",
-      "publisher": "CVPR 2026 (Under Review)",
+      "publisher": "NeurIPS 2026 (Under Review)",
       "releaseDate": "2026",
       "url": "https://adithyaknarayan.github.io/publications/",
-      "summary": "Narayan, A.*, Ojha, U*., Theiss, J., Prakash, A., De la Torre, F."
+      "summary": "Narayan, A.*, Ojha, U.*, Theiss, J., Prakash, A., De la Torre, F."
     },
     {
       "name": "Biometric Constraint Attention Masks to Obtain Sonographic Measurements",
@@ -122,27 +142,23 @@
     }
   ],
   "skills": [
-  {
-    "name": "Programming Languages",
-    "level": "Advanced",
-    "icon": "fa-solid fa-code",
-    "keywords": ["Python", "C++", "Bash"]
-  },
-  {
-    "name": "Libraries and Frameworks",
-    "level": "Expert",
-    "icon": "fa-solid fa-cubes",
-    "keywords": [
-      "PyTorch", "PyTorch3D", "Torch-TensorRT", 
-      "OpenCV", "TensorFlow", "Keras", "Pandas", 
-      "SciPy", "NumPy", "SQL"
-    ]
-  },
-  {
-    "name": "Tools and Platforms",
-    "level": "Proficient",
-    "icon": "fa-solid fa-tools",
-    "keywords": ["Docker", "GCP", "Redis"]
-  }
-]
+    {
+      "name": "Programming Languages",
+      "level": "Advanced",
+      "icon": "fa-solid fa-code",
+      "keywords": ["Python", "C++", "Bash"]
+    },
+    {
+      "name": "Libraries and Frameworks",
+      "level": "Expert",
+      "icon": "fa-solid fa-cubes",
+      "keywords": ["PyTorch", "PyTorch3D", "Torch-TensorRT", "OpenCV", "TensorFlow", "Keras", "Pandas", "SciPy", "NumPy", "SQL"]
+    },
+    {
+      "name": "Tools and Platforms",
+      "level": "Proficient",
+      "icon": "fa-solid fa-tools",
+      "keywords": ["Docker", "GCP", "Redis"]
+    }
+  ]
 }

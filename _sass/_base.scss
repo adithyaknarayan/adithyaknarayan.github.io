@@ -695,7 +695,43 @@ footer.sticky-bottom {
       .preview {
         width: 100%;
         min-width: 80px;
-        max-width: 200px;
+        max-width: 260px;
+
+        figure {
+          margin: 0;
+        }
+
+        img.preview,
+        .preview img {
+          display: block;
+          width: 100%;
+          height: auto;
+          aspect-ratio: 16 / 10;
+          object-fit: cover;
+          border-radius: 8px;
+          border: 1px solid var(--global-divider-color);
+          box-shadow:
+            0 1px 2px rgba(0, 0, 0, 0.06),
+            0 4px 12px rgba(0, 0, 0, 0.06);
+          transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+        }
+
+        img.preview:hover,
+        .preview img:hover {
+          transform: translateY(-2px);
+          box-shadow:
+            0 2px 4px rgba(0, 0, 0, 0.08),
+            0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        .preview {
+          max-width: 100%;
+          margin-bottom: 0.75rem;
+        }
       }
 
       .abbr {
@@ -1117,4 +1153,40 @@ swiper-container {
   --swiper-navigation-color: var(--global-theme-color);
   --swiper-pagination-color: var(--global-theme-color);
   --swiper-pagination-bullet-inactive-color: var(--global-text-color);
+}
+
+/*******************************************************************************
+ * Typography shared with the home page: Newsreader for display, Inter for text.
+ ******************************************************************************/
+body {
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+.post-title,
+.page-title,
+.navbar-brand.title {
+  font-family: "Newsreader", "Iowan Old Style", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.navbar-brand.title {
+  font-weight: 500 !important;
+}
+h4,
+h5,
+h6 {
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 500;
+}
+a {
+  text-underline-offset: 0.2em;
 }

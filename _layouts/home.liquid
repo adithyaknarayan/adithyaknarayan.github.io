@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    {% include metadata.liquid %}
+    <script>
+      // Light by default; only switch if the visitor chose dark before (shared key with theme.js).
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    </script>
+    {% if site.icon.size <= 4 %}
+      <link
+        rel="shortcut icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.icon }}</text></svg>"
+      >
+    {% elsif site.icon != blank %}
+      <link rel="shortcut icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url | bust_file_cache }}">
+    {% endif %}
+    <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url | bust_file_cache }}">
+    {% include scripts/analytics.liquid %}
+  </head>
+
+  <body>
+    {% assign cv_url = site.cv_pdf | prepend: '/assets/pdf/' | relative_url %}
+    <nav id="nav">
+      <div class="wrap">
+        <a class="brand" href="{{ '/' | relative_url }}">
+          {{- site.first_name }}
+          {{ site.last_name -}}
+        </a>
+        <div class="links">
+          <a href="#research">Research</a>
+          <a href="#projects">Projects</a>
+          <a href="{{ '/blog/' | relative_url }}">Writing</a>
+          <a class="cv" href="{{ cv_url }}" target="_blank" rel="noopener">CV ↗</a>
+          <button class="toggle" id="toggle" aria-label="Toggle dark mode">◐</button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="wrap">
+      <header class="hero">
+        <span class="sprite l" data-sprite="mic" style="--t:0.9s;--d:0s"></span>
+        <div>
+          <h1>
+            {{ site.first_name }}
+            {{ site.last_name }}
+          </h1>
+          <p class="lede">{{ page.blurb | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+          <div class="socials">
+            {% if site.linkedin_username %}
+              <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
+                </svg>
+                LinkedIn</a
+              >
+            {% endif %}
+            {% if site.x_username %}
+              <a href="https://x.com/{{ site.x_username }}" target="_blank" rel="noopener" aria-label="X (@{{ site.x_username }})">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.48l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/>
+                </svg>
+                <span class="handle">@{{ site.x_username }}</span></a
+              >
+            {% endif %}
+            {% if site.scholar_userid %}
+              <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}&hl=en" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.84 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.16 4.44L24 9.5 12 0z"/>
+                </svg>
+                Scholar</a
+              >
+            {% endif %}
+            <a href="{{ cv_url }}" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>
+              </svg>
+              CV</a
+            >
+          </div>
+        </div>
+        <img class="portrait" src="{{ page.portrait | prepend: '/assets/img/' | relative_url }}" alt="{{ site.first_name }} {{ site.last_name }}">
+      </header>
+
+      {% if page.latest %}
+        {% assign f = page.latest %}
+        <section class="reveal">
+          <h2>
+            Latest <span class="mono">{{ f.date }}</span>
+          </h2>
+          <article class="feature">
+            <img src="{{ f.image | relative_url }}" alt="{{ f.image_alt }}">
+            <div class="body">
+              <span class="badge mono">{{ f.label }}</span>
+              <h3>{{ f.title }}</h3>
+              <p>{{ f.text }}</p>
+              {% if f.stats %}
+                <div class="stat">
+                  {% for s in f.stats %}
+                    <div>
+                      {{ s.value -}}
+                      <span>{{ s.label }}</span>
+                    </div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+              <div class="btns">
+                {% for b in f.buttons %}
+                  <a class="btn{% if forloop.first %} primary{% endif %}" href="{{ b.url }}" target="_blank" rel="noopener">{{ b.text }}</a>
+                {% endfor %}
+              </div>
+            </div>
+          </article>
+        </section>
+      {% endif %}
+
+      <section id="research" class="reveal">
+        <span class="sprite r" data-sprite="camera" style="--t:3.2s;--d:-1.1s"></span>
+        <h2>Research <span class="mono">Selected</span></h2>
+        {% bibliography -f {{ site.scholar.bibliography }} -q @*[home=true]* --group_by none -T home_bib %}
+        <p class="meta more">
+          <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}&hl=en" target="_blank" rel="noopener"
+            >All papers on Google Scholar →</a
+          >
+          <a href="{{ '/publications/' | relative_url }}">Abstracts &amp; BibTeX →</a>
+        </p>
+      </section>
+
+      <section id="projects" class="reveal">
+        <span class="sprite l" data-sprite="robot" style="--t:1.4s;--d:-0.5s"></span>
+        <h2>Projects <span class="mono">Hover to play</span></h2>
+        <div class="grid">
+          {% assign home_projects = site.projects | where: 'home', true | sort: 'home_order' %}
+          {% for p in home_projects %}
+            <a class="card" href="{% if p.redirect %}{{ p.redirect }}{% else %}{{ p.url | relative_url }}{% endif %}">
+              <div
+                class="media"
+                data-poster="{{ p.poster | relative_url }}"
+                {% if p.hover %}
+                  data-gif="{{ p.hover | relative_url }}"
+                {% endif %}
+              >
+                {% if p.hover -%}
+                  <span class="play">▶ gif</span>
+                {%- endif %}
+              </div>
+              <div class="txt">
+                <h5>{{ p.home_title | default: p.title }}</h5>
+                <p>{{ p.home_blurb | default: p.description }}</p>
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+        <p class="meta more"><a href="{{ '/projects/' | relative_url }}">All projects →</a></p>
+      </section>
+
+      <section class="reveal">
+        <span class="sprite r" data-sprite="cloud" style="--t:2.4s;--d:-0.8s"></span>
+        <h2>Experience</h2>
+        <ul class="tl">
+          {% for e in site.data.experience %}
+            <li>
+              <span class="mono">{{ e.when }}</span>
+              <div>
+                <span class="role">{{ e.role }}</span> <span class="org">· {{ e.org }}</span>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section id="writing" class="reveal">
+        <span class="sprite l" data-sprite="mug" style="--t:1.2s;--d:-0.3s"></span>
+        <h2>Writing &amp; news</h2>
+        {% assign feed = site.posts | concat: site.news | sort: 'date' | reverse %}
+        <ul class="news">
+          {% for item in feed limit: 6 %}
+            <li>
+              <span class="mono">{{ item.date | date: '%b %Y' }}</span>
+              {% if item.collection == 'posts' %}
+                <span
+                  ><a href="{% if item.redirect %}{{ item.redirect }}{% else %}{{ item.url | relative_url }}{% endif %}">{{ item.title }}</a> (blog
+                  post)</span
+                >
+              {% else %}
+                <span>{{ item.content | remove: '<p>' | remove: '</p>' | strip }}</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+        <p class="meta more"><a href="{{ '/blog/' | relative_url }}">All writing →</a></p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span
+          >© {{ 'now' | date: '%Y' }}
+          {{ site.first_name }}
+          {{ site.last_name -}}
+        </span>
+        <span>
+          <a href="mailto:{{ site.email }}">Email</a> ·
+          <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub</a> ·
+          <a href="{{ site.baseurl }}/feed.xml">RSS</a>
+        </span>
+      </div>
+    </footer>
+
+    <script src="{{ '/assets/js/home.js' | relative_url | bust_file_cache }}"></script>
+  </body>
+</html>

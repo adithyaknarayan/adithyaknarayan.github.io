@@ -1,11 +1,10 @@
 ---
-layout: cv
+# The CV page is retired: this entry now only puts a "cv ↗" link in the nav that opens the resume PDF directly.
+# Old /cv/ links redirect to the PDF.
+layout: default
 permalink: /cv/
-title: cv
+title: cv ↗
 nav: true
-nav_order: 5
-cv_pdf: "Narayan, Adithya_1-23.pdf"
-description: An extended version of my resume. For a shorter one, please refer to the pdf on the right.
-toc:
-  sidebar: left
+nav_order: 9
+redirect: /assets/pdf/Narayan_Adithya.pdf
 ---
